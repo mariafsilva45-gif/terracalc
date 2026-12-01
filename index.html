@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerraCalc | Planejamento de Safra e Insumos Agronômicos</title>
+    <!-- Importação do arquivo de estilos CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cabeçalho e Menu de Navegação -->
+    <header class="cabecalho">
+        <div class="container nav-container">
+            <a href="#inicio" class="logo">
+                <span class="logo-icone">🌱</span> Terra<strong>Calc</strong>
+            </a>
+
+            <!-- Botão do menu responsivo para celulares -->
+            <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">
+                ☰
+            </button>
+
+            <nav class="menu" id="menu">
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#sobre">A Empresa</a></li>
+                    <li><a href="#simulador">Simulador de Safra</a></li>
+                    <li><a href="#loja">Loja Virtual</a></li>
+                    <li><a href="#contato">Consultoria</a></li>
+                </ul>
+            </nav>
+
+            <!-- Botão para abrir o carrinho de compras -->
+            <button class="btn-carrinho" id="btn-abrir-carrinho">
+                🛒 Carrinho (<span id="contador-carrinho">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <!-- Seção Principal (Hero) -->
+    <section id="inicio" class="hero">
+        <div class="container hero-conteudo">
+            <div class="hero-texto">
+                <span class="badge">Tecnologia e Precisão no Campo</span>
+                <h1>Planejamento de Safra Inteligente para Agrônomos</h1>
+                <p>Otimize a recomendação de insumos, calcule demandas por hectare com precisão e adquira sementes, fertilizantes e defensivos certificados em um só lugar.</p>
+                <div class="hero-botoes">
+                    <a href="#simulador" class="btn btn-primario">Simular Safra Agora</a>
+                    <a href="#loja" class="btn btn-secundario">Acessar Loja Virtual</a>
+                </div>
+            </div>
+            <div class="hero-imagem">
+                <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=800&q=80" alt="Lavoura verde sob monitoramento agronômico">
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 1: Sobre a Empresa e Diferenciais -->
+    <section id="sobre" class="secao sobre">
+        <div class="container">
+            <div class="titulo-secao">
+                <h2>Por que escolher a TerraCalc?</h2>
+                <p>Desenvolvida por engenheiros agrônomos para facilitar a tomada de decisão técnica na fazenda.</p>
+            </div>
+
+            <div class="grid-cards">
+                <div class="card-info">
+                    <div class="icone-card">📊</div>
+                    <h3>Cálculo Agronômico</h3>
+                    <p>Ferramentas calibradas para estimar necessidade de sementes, adubação de base e cobertura por cultura.</p>
+                </div>
+                <div class="card-info">
+                    <div class="icone-card">🚜</div>
+                    <h3>Logística Programada</h3>
+                    <p>Entrega sincronizada com a janela de plantio da sua região, evitando atrasos operacionais.</p>
+                </div>
+                <div class="card-info">
+                    <div class="icone-card">🔬</div>
+                    <h3>Insumos Certificados</h3>
+                    <p>Sementes de alto vigor e fertilizantes com garantia de pureza e rastreabilidade completa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 2: Funcionalidade Interativa 1 - Simulador de Planejamento de Safra -->
+    <section id="simulador" class="secao simulador-bg">
+        <div class="container">
+            <div class="titulo-secao">
+                <h2>Simulador de Demanda de Safra</h2>
+                <p>Calcule rapidamente a necessidade de insumos e o investimento estimado para o talhão do seu cliente.</p>
+            </div>
+
+            <div class="simulador-box">
+                <form id="form-simulador" class="simulador-form">
+                    <div class="campo">
+                        <label for="cultura">Cultura Agrícola:</label>
+                        <select id="cultura" required>
+                            <option value="soja">Soja (Ciclo Médio)</option>
+                            <option value="milho">Milho Safrinha (Alta Tecnologia)</option>
+                            <option value="algodao">Algodão</option>
+                            <option value="trigo">Trigo</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="area">Área de Plantio (Hectares):</label>
+                        <input type="number" id="area" min="1" max="100000" value="100" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="nivel-tecnologia">Nível de Investimento / Adubação:</label>
+                        <select id="nivel-tecnologia">
+                            <option value="padrao">Padrão (Manutenção)</option>
+                            <option value="alto">Alto Teto Produtivo (+20% insumos)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primario btn-full">Calcular Planejamento</button>
+                </form>
+
+                <!-- Área onde o resultado da simulação é exibido via JavaScript -->
+                <div class="simulador-resultado" id="resultado-simulador">
+                    <h3>Resumo Técnico Estimado</h3>
+                    <p class="instrucao">Preencha os dados ao lado e clique em calcular para gerar a recomendação.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 3: Funcionalidade Interativa 2 - Loja Virtual com Filtro e Carrinho -->
+    <section id="loja" class="secao loja">
+        <div class="container">
+            <div class="titulo-secao">
+                <h2>Catálogo de Insumos Agrícolas</h2>
+                <p>Selecione os produtos recomendados e monte o pedido da safra diretamente online.</p>
+            </div>
+
+            <!-- Botões de Filtro de Categoria -->
+            <div class="filtros-loja">
+                <button class="btn-filtro ativo" data-categoria="todos">Todos</button>
+                <button class="btn-filtro" data-categoria="sementes">Sementes</button>
+                <button class="btn-filtro" data-categoria="fertilizantes">Fertilizantes</button>
+                <button class="btn-filtro" data-categoria="defensivos">Defensivos</button>
+            </div>
+
+            <!-- Grade de Produtos (Preenchida dinamicamente pelo JavaScript) -->
+            <div class="grid-produtos" id="lista-produtos">
+                <!-- Os cards de produtos serão inseridos aqui pelo script.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 4: Funcionalidade Interativa 3 - Formulário de Consultoria com Validação -->
+    <section id="contato" class="secao contato-bg">
+        <div class="container">
+            <div class="titulo-secao">
+                <h2>Solicitar Cotação Personalizada ou Suporte Técnico</h2>
+                <p>Precisa de condições especiais para grandes áreas? Fale com nossa equipe comercial.</p>
+            </div>
+
+            <form id="form-contato" class="form-contato" novalidate>
+                <div class="linha-dupla">
+                    <div class="campo">
+                        <label for="nome">Nome do Agrônomo / Produtor *</label>
+                        <input type="text" id="nome" placeholder="Ex: Eng. Agr. Carlos Silva">
+                    </div>
+                    <div class="campo">
+                        <label for="crea">Registro CREA (Opcional)</label>
+                        <input type="text" id="crea" placeholder="Ex: 123456-D">
+                    </div>
+                </div>
+
+                <div class="linha-dupla">
+                    <div class="campo">
+                        <label for="email">E-mail Corporativo *</label>
+                        <input type="email" id="email" placeholder="carlos@agroconsultoria.com.br">
+                    </div>
+                    <div class="campo">
+                        <label for="telefone">WhatsApp / Telefone *</label>
+                        <input type="tel" id="telefone" placeholder="(14) 99999-0000">
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="mensagem">Detalhes da Safra / Dúvida Técnica *</label>
+                    <textarea id="mensagem" rows="4" placeholder="Informe a região, área total e insumos de interesse..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primario">Enviar Solicitação</button>
+                <p id="feedback-contato" class="feedback-msg"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Modal / Gaveta Lateral do Carrinho de Compras -->
+    <div class="modal-overlay" id="modal-carrinho">
+        <div class="modal-conteudo">
+            <div class="modal-cabecalho">
+                <h3>Pedido de Safra (Carrinho)</h3>
+                <button class="btn-fechar" id="btn-fechar-carrinho">&times;</button>
+            </div>
+            <div class="modal-corpo" id="itens-carrinho">
+                <p class="carrinho-vazio">Seu carrinho está vazio no momento.</p>
+            </div>
+            <div class="modal-rodape">
+                <div class="total-carrinho">
+                    <span>Total Estimado:</span>
+                    <strong id="valor-total-carrinho">R$ 0,00</strong>
+                </div>
+                <button class="btn btn-primario btn-full" id="btn-finalizar-pedido">Finalizar Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="rodape">
+        <div class="container rodape-conteudo">
+            <div>
+                <h3>🌱 TerraCalc Agronegócios</h3>
+                <p>Soluções digitais e insumos de alta performance para o planejamento da sua safra.</p>
+            </div>
+            <div>
+                <h4>Atendimento Técnico</h4>
+                <p>Segunda a Sexta: 07h30 às 18h00</p>
+                <p>contato@terracalc.com.br</p>
+            </div>
+            <div>
+                <h4>Links Rápidos</h4>
+                <ul>
+                    <li><a href="#simulador">Simulador de Safra</a></li>
+                    <li><a href="#loja">Catálogo de Insumos</a></li>
+                    <li><a href="#contato">Fale Conosco</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="rodape-inferior">
+            <p>&copy; 2026 TerraCalc Planejamento Agrícola. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Importação do arquivo JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
